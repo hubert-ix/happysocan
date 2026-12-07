@@ -7,13 +7,13 @@
 	--track: #e9ece7;
 	--hover: #f8f8f4;
 	--pill: #f0efea;
-	--accent: #5e9b68;
+	--accent: oklch(72% .12 278);
 	--accent-strong: #07280d;
-	--accent-soft: #dcefe6;
+	--accent-soft: oklch(95% .03 278);
 	--positive: #3f9a72;
 	--danger: #c4554c;
 	--c1: #b6d6c7;
-	--c2: #5584bc;
+	--c2: oklch(84% .09 45);
 	--c3: #8dbaa6;
 	--c4: #c9b6e0;
 	--c5: #e8908a;

@@ -38,7 +38,6 @@
 <div class="page-head">
 	<div>
 		<h1>Dashboard</h1>
-		<p class="muted">All statements imported so far.</p>
 	</div>
 </div>
 
