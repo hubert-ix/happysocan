@@ -21,7 +21,10 @@
 {#if data.email}
 	<header>
 		<div class="inner">
-			<a class="brand" href="/"><strong>HAPPY</strong> Stats</a>
+			<a class="brand" href="/">
+				<img src={favicon} alt="" width="30" height="30" />
+				<span><strong>Happy</strong><span class="stats">Stats</span></span>
+			</a>
 			<nav>
 				{#each links as l (l.href)}
 					<a href={l.href} class:active={isActive(l.href)}>{l.label}</a>
@@ -63,16 +66,32 @@
 		padding: 2.5rem 1.5rem 4rem;
 	}
 	.brand {
-		font-size: 1.15rem;
+		display: flex;
+		align-items: center;
+		gap: 0.6rem;
+		font-size: 1.2rem;
 		color: var(--text);
-		font-weight: 400;
-		letter-spacing: -0.01em;
-	}
-	.brand strong {
-		font-weight: 700;
+		letter-spacing: -0.02em;
+		white-space: nowrap;
 	}
 	.brand:hover {
 		text-decoration: none;
+	}
+	.brand img {
+		display: block;
+		border-radius: 8px;
+		transition: transform 0.2s ease;
+	}
+	.brand:hover img {
+		transform: rotate(-6deg) scale(1.05);
+	}
+	.brand strong {
+		font-weight: 800;
+	}
+	.brand .stats {
+		font-weight: 400;
+		color: var(--accent);
+		margin-left: 0.2rem;
 	}
 	nav {
 		display: flex;
