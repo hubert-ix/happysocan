@@ -4,7 +4,7 @@
 	let { data } = $props();
 </script>
 
-<svelte:head><title>Statements · SOCAN Stats</title></svelte:head>
+<svelte:head><title>Statements | SOCAN Stats</title></svelte:head>
 
 <div class="page-head">
 	<div>

@@ -44,7 +44,7 @@
 		margin: 0;
 		padding: 0;
 		display: grid;
-		gap: 0.8rem;
+		gap: 1.1rem;
 	}
 	.row {
 		display: grid;
@@ -57,26 +57,30 @@
 		text-overflow: ellipsis;
 		white-space: nowrap;
 	}
+	.label {
+		font-size: 1rem;
+	}
 	.value {
-		font-weight: 600;
+		font-weight: 700;
 	}
 	.share {
 		text-align: right;
+		font-size: 0.95rem;
 	}
 	.track {
 		height: 6px;
 		background: var(--track);
-		border-radius: 3px;
-		margin-top: 0.3rem;
+		border-radius: 999px;
+		margin-top: 0.45rem;
 		overflow: hidden;
 	}
 	.fill {
 		height: 100%;
 		background: var(--accent);
-		border-radius: 3px;
+		border-radius: 999px;
 	}
 	.meta {
 		font-size: 0.75rem;
-		margin-top: 0.2rem;
+		margin-top: 0.4rem;
 	}
 </style>

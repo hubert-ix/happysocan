@@ -7,7 +7,7 @@
 	let dragging = $state(false);
 </script>
 
-<svelte:head><title>Upload · SOCAN Stats</title></svelte:head>
+<svelte:head><title>Upload | Happy Stats</title></svelte:head>
 
 <div class="page-head">
 	<div>
@@ -84,14 +84,14 @@
 		justify-items: center;
 		text-align: center;
 		padding: 2.5rem 1rem;
-		border: 2px dashed var(--border);
+		border: 2px dashed var(--accent);
 		border-radius: var(--radius);
 		cursor: pointer;
 		position: relative;
 	}
 	.drop.dragging {
-		border-color: var(--accent);
-		background: var(--hover);
+		border-color: var(--accent-strong);
+		background: var(--accent-soft);
 	}
 	.drop input {
 		position: absolute;

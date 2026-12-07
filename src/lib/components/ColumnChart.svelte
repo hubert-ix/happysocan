@@ -5,7 +5,7 @@
 	 * columns: [{ label, sublabel?, href?, segments: [{ key, value }] }]
 	 * keys: ordered list of segment keys (for colours and legend)
 	 */
-	let { columns = [], keys = [], height = 220 } = $props();
+	let { columns = [], keys = [], height = 240 } = $props();
 
 	const PALETTE = ['var(--c1)', 'var(--c2)', 'var(--c3)', 'var(--c4)', 'var(--c5)', 'var(--c6)'];
 	const colour = (key) => PALETTE[keys.indexOf(key) % PALETTE.length];
@@ -55,15 +55,16 @@
 	.legend {
 		display: flex;
 		flex-wrap: wrap;
-		gap: 1rem;
-		font-size: 0.85rem;
-		margin-bottom: 0.75rem;
+		gap: 1.5rem;
+		font-size: 0.9rem;
+		color: var(--muted);
+		margin-bottom: 1rem;
 	}
 	.legend i {
 		display: inline-block;
-		width: 0.7rem;
-		height: 0.7rem;
-		border-radius: 2px;
+		width: 0.8rem;
+		height: 0.8rem;
+		border-radius: 3px;
 		margin-right: 0.35rem;
 		vertical-align: -1px;
 	}
@@ -88,17 +89,17 @@
 		min-width: 0;
 	}
 	.total {
-		font-size: 0.75rem;
-		color: var(--muted);
-		margin-bottom: 0.25rem;
+		font-size: 0.85rem;
+		font-weight: 500;
+		margin-bottom: 0.5rem;
 		white-space: nowrap;
 	}
 	.stack {
-		width: min(100%, 64px);
-		min-height: 2px;
+		width: min(100%, 80px);
+		min-height: 18px;
 		display: flex;
 		flex-direction: column-reverse;
-		border-radius: 4px 4px 0 0;
+		border-radius: 10px 10px 0 0;
 		overflow: hidden;
 	}
 	.seg {
@@ -107,14 +108,17 @@
 	}
 	.xlabel {
 		text-align: center;
-		font-size: 0.8rem;
-		padding-top: 0.4rem;
+		font-size: 0.875rem;
+		padding-top: 0.75rem;
 		display: grid;
 		min-width: 0;
 		overflow: hidden;
 		text-overflow: ellipsis;
 	}
+	.xlabel a {
+		color: var(--text);
+	}
 	.xlabel span {
-		font-size: 0.75rem;
+		font-size: 0.875rem;
 	}
 </style>

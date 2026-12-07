@@ -41,7 +41,7 @@
 		gap: 0.75rem;
 		align-items: center;
 		justify-content: space-between;
-		margin-bottom: 1rem;
+		margin-bottom: 1.5rem;
 	}
 	h2 {
 		margin: 0;
@@ -51,17 +51,23 @@
 		flex-wrap: wrap;
 		gap: 0.25rem;
 	}
+	.tabs {
+		gap: 0.4rem;
+	}
 	.tabs button {
-		background: none;
-		border: 1px solid var(--border);
+		background: var(--pill);
+		border: 0;
 		border-radius: 999px;
-		padding: 0.25rem 0.7rem;
-		font-size: 0.85rem;
-		color: var(--muted);
+		padding: 0.4rem 0.95rem;
+		font-size: 0.9rem;
+		font-weight: 500;
+		color: var(--text);
+	}
+	.tabs button:hover {
+		background: var(--accent-soft);
 	}
 	.tabs button.active {
 		background: var(--accent);
-		border-color: var(--accent);
 		color: white;
 	}
 </style>

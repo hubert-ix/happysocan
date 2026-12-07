@@ -25,7 +25,7 @@
 	let earningIn = $derived(new Set(data.perStatement.map((r) => r.statement_id)).size);
 </script>
 
-<svelte:head><title>{w.title} · SOCAN Stats</title></svelte:head>
+<svelte:head><title>{w.title} | Happy Stats</title></svelte:head>
 
 <div class="page-head">
 	<div>

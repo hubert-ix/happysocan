@@ -1,5 +1,7 @@
 <script>
-	/** items: [{ label, value, note? }] */
+	/** items: [{ label, value, note?, trend? }] — trend is a fraction (0.12 = +12%) shown before the note */
+	import { fmtPct } from '#lib/format.js';
+
 	let { items = [] } = $props();
 </script>
 
@@ -8,7 +10,16 @@
 		<div class="card stat">
 			<div class="label muted">{item.label}</div>
 			<div class="value num">{item.value}</div>
-			{#if item.note}<div class="note muted">{item.note}</div>{/if}
+			{#if item.trend != null || item.note}
+				<div class="note muted">
+					{#if item.trend != null}
+						<span class={item.trend >= 0 ? 'positive' : 'negative'}
+							>{item.trend >= 0 ? '↑' : '↓'} {fmtPct(Math.abs(item.trend))}</span
+						>
+					{/if}
+					{item.note ?? ''}
+				</div>
+			{/if}
 		</div>
 	{/each}
 </div>
@@ -20,20 +31,22 @@
 		gap: 1rem;
 	}
 	.stat {
-		padding: 1rem 1.25rem;
+		padding: 1.25rem 1.25rem 1.4rem;
 	}
 	.label {
-		font-size: 0.8rem;
+		font-size: 0.75rem;
+		font-weight: 600;
 		text-transform: uppercase;
-		letter-spacing: 0.04em;
+		letter-spacing: 0.05em;
 	}
 	.value {
-		font-size: 1.6rem;
-		font-weight: 650;
-		margin-top: 0.2rem;
+		font-size: 1.9rem;
+		font-weight: 700;
+		letter-spacing: -0.02em;
+		margin-top: 0.35rem;
 	}
 	.note {
-		font-size: 0.8rem;
-		margin-top: 0.15rem;
+		font-size: 0.875rem;
+		margin-top: 0.35rem;
 	}
 </style>

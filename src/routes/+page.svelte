@@ -33,7 +33,7 @@
 	);
 </script>
 
-<svelte:head><title>Dashboard · SOCAN Stats</title></svelte:head> 
+<svelte:head><title>Happy Stats</title></svelte:head>
 
 <div class="page-head">
 	<div>
@@ -56,10 +56,8 @@
 				{
 					label: 'Latest statement',
 					value: fmtMoney(latest.total_net),
-					note:
-						change === null
-							? fmtDate(latest.payment_date)
-							: `${change >= 0 ? '▲' : '▼'} ${fmtPct(Math.abs(change))} vs previous`
+					trend: change,
+					note: change === null ? fmtDate(latest.payment_date) : 'vs previous'
 				},
 				{ label: 'Average per statement', value: fmtMoney(total / statements.length) },
 				{ label: 'Foreign share', value: fmtPct(total ? foreign / total : 0), note: fmtMoney(foreign) },

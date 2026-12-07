@@ -1,21 +1,26 @@
 :root {
-	--bg: #f6f5f2;
+	--bg: #f5f4ef;
 	--surface: #ffffff;
-	--text: #1d1d1f;
-	--muted: #6b6b73;
-	--border: #e4e2dc;
-	--track: #eeece6;
-	--hover: #faf9f6;
-	--accent: #2f5d8a;
-	--danger: #b3261e;
-	--c1: #2f5d8a;
-	--c2: #d08a3a;
-	--c3: #4f9a7a;
-	--c4: #9b5e9e;
-	--c5: #c9584f;
-	--c6: #7d8a99;
-	--radius: 10px;
-	font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+	--text: #000;
+	--muted: #6f7772;
+	--border: #e6e4dd;
+	--track: #e9ece7;
+	--hover: #f8f8f4;
+	--pill: #f0efea;
+	--accent: #5e9b68;
+	--accent-strong: #07280d;
+	--accent-soft: #dcefe6;
+	--positive: #3f9a72;
+	--danger: #c4554c;
+	--c1: #b6d6c7;
+	--c2: #5584bc;
+	--c3: #8dbaa6;
+	--c4: #c9b6e0;
+	--c5: #e8908a;
+	--c6: #a9b4bf;
+	--radius: 18px;
+	--shadow: 0 1px 2px rgba(38, 48, 43, 0.04), 0 4px 16px rgba(38, 48, 43, 0.05);
+	font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 	color: var(--text);
 	background: var(--bg);
 	line-height: 1.45;
@@ -23,21 +28,22 @@
 
 @media (prefers-color-scheme: dark) {
 	:root {
-		--bg: #141416;
-		--surface: #1d1d21;
-		--text: #ececef;
-		--muted: #9a9aa3;
-		--border: #2e2e34;
-		--track: #2a2a30;
-		--hover: #232328;
-		--accent: #6ea3d6;
-		--danger: #f2766d;
-		--c1: #6ea3d6;
-		--c2: #e0a35c;
-		--c3: #6cc29d;
-		--c4: #c08ac3;
-		--c5: #e3827a;
-		--c6: #9aa6b4;
+		--bg: #151816;
+		--surface: #1e2320;
+		--text: #e9eeeb;
+		--muted: #9aa39e;
+		--border: #2c332f;
+		--track: #2b322e;
+		--hover: #242a26;
+		--pill: #2a302c;
+		--accent: #7fb39c;
+		--accent-strong: #9fcbb7;
+		--accent-soft: #29413a;
+		--positive: #6cc79b;
+		--danger: #f08a80;
+		--c1: #6f9c88;
+		--c2: #e7a06f;
+		--shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 4px 16px rgba(0, 0, 0, 0.25);
 	}
 }
 
@@ -48,15 +54,18 @@ body {
 	margin: 0;
 }
 h1 {
-	font-size: 1.6rem;
+	font-size: 2.2rem;
+	font-weight: 700;
+	letter-spacing: -0.02em;
 	margin: 0 0 0.25rem;
 }
 h2 {
-	font-size: 1.1rem;
+	font-size: 1.25rem;
+	font-weight: 600;
 	margin: 0 0 1rem;
 }
 a {
-	color: var(--accent);
+	color: var(--accent-strong);
 	text-decoration: none;
 }
 a:hover {
@@ -74,9 +83,15 @@ a:hover {
 }
 .card {
 	background: var(--surface);
-	border: 1px solid var(--border);
 	border-radius: var(--radius);
-	padding: 1.25rem 1.5rem;
+	box-shadow: var(--shadow);
+	padding: 1.5rem;
+}
+.positive {
+	color: var(--positive);
+}
+.negative {
+	color: var(--danger);
 }
 .grid-2 {
 	display: grid;
@@ -104,9 +119,13 @@ input[type='search'] {
 	width: 100%;
 	padding: 0.55rem 0.7rem;
 	border: 1px solid var(--border);
-	border-radius: 8px;
+	border-radius: 12px;
 	background: var(--surface);
 	color: var(--text);
+}
+input:focus-visible {
+	outline: 2px solid var(--accent);
+	outline-offset: 1px;
 }
 button {
 	cursor: pointer;
@@ -116,14 +135,17 @@ a.button {
 	background: var(--accent);
 	color: white;
 	border: 0;
-	border-radius: 8px;
-	padding: 0.55rem 1rem;
+	border-radius: 14px;
+	padding: 0.65rem 1.2rem;
 	font-weight: 600;
 	display: inline-block;
 }
+button.primary:hover,
+a.button:hover {
+	background: var(--accent-strong);
+}
 a.button:hover {
 	text-decoration: none;
-	opacity: 0.92;
 }
 button.primary:disabled {
 	opacity: 0.6;
@@ -133,7 +155,7 @@ button.danger {
 	background: none;
 	border: 1px solid var(--danger);
 	color: var(--danger);
-	border-radius: 8px;
+	border-radius: 12px;
 	padding: 0.35rem 0.75rem;
 }
 button.link {
@@ -141,7 +163,7 @@ button.link {
 	border: 0;
 	padding: 0;
 	margin-top: 0.75rem;
-	color: var(--accent);
+	color: var(--accent-strong);
 }
 table.simple {
 	width: 100%;

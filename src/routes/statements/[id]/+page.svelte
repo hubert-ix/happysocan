@@ -18,7 +18,7 @@
 	let topWork = $derived(data.breakdowns.work[0]);
 </script>
 
-<svelte:head><title>{s.payment_run_code} · SOCAN Stats</title></svelte:head>
+<svelte:head><title>{s.payment_run_code} | Happy Stats</title></svelte:head>
 
 <div class="page-head">
 	<div>
@@ -51,10 +51,8 @@
 			{
 				label: 'Net total',
 				value: fmtMoney(total),
-				note:
-					change === null
-						? 'First statement'
-						: `${change >= 0 ? '▲' : '▼'} ${fmtPct(Math.abs(change))} vs ${data.previous.payment_run_code}`
+				trend: change,
+				note: change === null ? 'First statement' : `vs ${data.previous.payment_run_code}`
 			},
 			{ label: 'Royalty lines', value: String(s.line_count) },
 			{ label: 'Foreign share', value: fmtPct(total ? foreign / total : 0), note: fmtMoney(foreign) },

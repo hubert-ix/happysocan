@@ -21,7 +21,7 @@
 {#if data.email}
 	<header>
 		<div class="inner">
-			<a class="brand" href="/">SOCAN Stats</a>
+			<a class="brand" href="/"><strong>HAPPY</strong> Stats</a>
 			<nav>
 				{#each links as l (l.href)}
 					<a href={l.href} class:active={isActive(l.href)}>{l.label}</a>
@@ -43,37 +43,53 @@
 
 <style>
 	header {
-		background: var(--surface);
-		border-bottom: 1px solid var(--border);
-	}
-	.inner,
-	main {
 		max-width: 1200px;
-		margin: 0 auto;
+		margin: 1rem auto 0;
 		padding: 0 1.5rem;
 	}
 	.inner {
+		background: var(--surface);
+		border-radius: var(--radius);
+		box-shadow: var(--shadow);
 		display: flex;
 		align-items: center;
-		gap: 2rem;
-		height: 60px;
+		gap: 1.5rem;
+		height: 64px;
+		padding: 0 1rem 0 1.25rem;
 	}
 	main {
-		padding-top: 2rem;
-		padding-bottom: 4rem;
+		max-width: 1200px;
+		margin: 0 auto;
+		padding: 2.5rem 1.5rem 4rem;
 	}
 	.brand {
-		font-weight: 700;
+		font-size: 1.15rem;
 		color: var(--text);
+		font-weight: 400;
+		letter-spacing: -0.01em;
+	}
+	.brand strong {
+		font-weight: 700;
+	}
+	.brand:hover {
+		text-decoration: none;
 	}
 	nav {
 		display: flex;
-		gap: 1.25rem;
+		gap: 0.25rem;
 	}
 	nav a {
 		color: var(--muted);
+		padding: 0.5rem 1rem;
+		border-radius: 999px;
+		font-weight: 500;
+	}
+	nav a:hover {
+		text-decoration: none;
+		color: var(--text);
 	}
 	nav a.active {
+		background: var(--accent-soft);
 		color: var(--text);
 		font-weight: 600;
 	}
@@ -88,9 +104,12 @@
 		border: 0;
 		color: var(--muted);
 	}
+	.signout:hover {
+		color: var(--text);
+	}
 	@media (max-width: 720px) {
 		.inner {
-			gap: 1rem;
+			gap: 0.75rem;
 			height: auto;
 			flex-wrap: wrap;
 			padding-block: 0.75rem;

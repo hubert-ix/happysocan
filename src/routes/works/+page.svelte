@@ -9,7 +9,7 @@
 	);
 </script>
 
-<svelte:head><title>Works · SOCAN Stats</title></svelte:head>
+<svelte:head><title>Works | Happy Stats</title></svelte:head>
 
 <div class="page-head">
 	<div>
