@@ -33,7 +33,7 @@
 	);
 </script>
 
-<svelte:head><title>Dashboard · SOCAN Stats</title></svelte:head>
+<svelte:head><title>Dashboard · SOCAN Stats</title></svelte:head> 
 
 <div class="page-head">
 	<div>
