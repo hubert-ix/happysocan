@@ -44,8 +44,8 @@
 	<div class="labels">
 		{#each columns as col, i (col.label + i)}
 			<div class="xlabel">
-				{#if col.href}<a href={col.href}>{col.label}</a>{:else}{col.label}{/if}
-				{#if col.sublabel}<span class="muted">{col.sublabel}</span>{/if}
+				<!--{#if col.href}<a href={col.href}>{col.label}</a>{:else}{col.label}{/if}-->
+				{#if col.sublabel}{col.sublabel}{/if}
 			</div>
 		{/each}
 	</div>

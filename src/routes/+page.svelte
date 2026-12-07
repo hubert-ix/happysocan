@@ -4,7 +4,7 @@
 	import ColumnChart from '#lib/components/ColumnChart.svelte';
 	import TopList from '#lib/components/TopList.svelte';
 	import { DIMENSIONS } from '#lib/dimensions.js';
-	import { fmtMoney, fmtDate, fmtPct } from '#lib/format.js';
+	import { fmtMoney, fmtDate, fmtPct, nice } from '#lib/format.js';
 
 	let { data } = $props();
 
@@ -20,6 +20,12 @@
 	let foreign = $derived(
 		data.split.filter((r) => r.label === 'Foreign').reduce((s, r) => s + Number(r.net), 0)
 	);
+
+	let perStatement = $derived(statements.map((s) => Number(s.total_net)));
+	let cumulative = $derived(perStatement.map((v, i, a) => a.slice(0, i + 1).reduce((s, x) => s + x, 0)));
+	let average = $derived(statements.length ? total / statements.length : 0);
+	let vsAverage = $derived(latest && average ? Number(latest.total_net) / average : 0);
+	let topWork = $derived(data.breakdowns.work?.[0]);
 
 	// One bar per statement: its total net amount.
 	const keys = ['Earnings'];
@@ -51,16 +57,36 @@
 	<div class="stack-l">
 		<StatCards
 			items={[
-				{ label: 'Lifetime earnings', value: fmtMoney(total), note: `${statements.length} statement${statements.length === 1 ? '' : 's'}` },
+				{
+					label: 'Lifetime earnings',
+					value: fmtMoney(total),
+					note: `${statements.length} statement${statements.length === 1 ? '' : 's'}`,
+					spark: { values: cumulative, tone: 'cool', label: 'Running total of earnings by statement' }
+				},
 				{
 					label: 'Latest statement',
 					value: fmtMoney(latest.total_net),
+					tone: 'warm',
 					trend: change,
-					note: change === null ? fmtDate(latest.payment_date) : 'vs previous'
+					note: change === null ? fmtDate(latest.payment_date) : 'vs previous',
+					spark: { values: perStatement, tone: 'warm', label: 'Earnings per statement' }
 				},
-				{ label: 'Average per statement', value: fmtMoney(total / statements.length) },
-				{ label: 'Foreign share', value: fmtPct(total ? foreign / total : 0), note: fmtMoney(foreign) },
-				{ label: 'Earning works', value: String(data.breakdowns.work?.length ?? 0) }
+				{
+					label: 'Average per statement',
+					value: fmtMoney(average),
+					note: average ? ['Latest is ', { strong: `${vsAverage.toFixed(1)}×` }, ' the average'] : null
+				},
+				{
+					label: 'Foreign share',
+					value: fmtPct(total ? foreign / total : 0),
+					note: [{ strong: fmtMoney(foreign) }, ` of ${fmtMoney(total)}`],
+					ring: { value: total ? foreign / total : 0, label: `${fmtPct(total ? foreign / total : 0)} foreign` }
+				},
+				{
+					label: 'Earning works',
+					value: String(data.breakdowns.work?.length ?? 0),
+					note: topWork ? ['Led by ', { strong: nice(topWork.label) }] : null
+				}
 			]}
 		/>
 

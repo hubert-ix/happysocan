@@ -1,5 +1,5 @@
 <script>
-	import { fmtMoney, nice } from '#lib/format.js';
+	import { fmtMoney, fmtPct, nice } from '#lib/format.js';
 
 	/**
 	 * A dashboard card: the top `limit` rows of one breakdown. The whole card links to `href`.
@@ -9,6 +9,7 @@
 
 	let top = $derived(rows.slice(0, limit));
 	let max = $derived(Math.max(...top.map((r) => r.net), 0.0001));
+	let total = $derived(rows.reduce((s, r) => s + r.net, 0));
 </script>
 
 <a class="card top" {href} style:--hue={hue}>
@@ -25,7 +26,10 @@
 				<li>
 					<div class="row">
 						<span class="label" title={r.label}>{nice(r.label)}</span>
-						<span class="value num">{fmtMoney(r.net)}</span>
+						<span class="amounts">
+							{#if total > 0}<span class="pct num muted">{fmtPct(r.net / total)}</span>{/if}
+							<span class="value num">{fmtMoney(r.net)}</span>
+						</span>
 					</div>
 					<div class="track">
 						<div
@@ -109,12 +113,22 @@
 		font-size: 0.925rem;
 	}
 	.label {
+		font-weight: 500;
 		overflow: hidden;
 		text-overflow: ellipsis;
 		white-space: nowrap;
 	}
+	.amounts {
+		display: flex;
+		align-items: baseline;
+		gap: 0.6rem;
+		white-space: nowrap;
+	}
+	.pct {
+		font-size: 0.8rem;
+	}
 	.value {
-		color: var(--muted);
+		font-weight: 600;
 		white-space: nowrap;
 	}
 	.track {
