@@ -1,7 +1,6 @@
 :root {
 	/* Layout: maximum width of the header and page content */
 	--page-width: 1400px;
-
 	--bg: #f5f4ef;
 	--surface: #ffffff;
 	--text: #000;
@@ -15,7 +14,7 @@
 	--accent-soft: oklch(95% .03 278);
 	--positive: #3f9a72;
 	--danger: #c4554c;
-	--c1: #b6d6c7;
+	--c1: #b2b6ea;
 	--c2: oklch(84% .09 45);
 	--c3: #8dbaa6;
 	--c4: #c9b6e0;

@@ -21,16 +21,14 @@
 		data.split.filter((r) => r.label === 'Foreign').reduce((s, r) => s + Number(r.net), 0)
 	);
 
-	let keys = $derived([...new Set(data.split.map((r) => r.label))].sort());
+	// One bar per statement: its total net amount.
+	const keys = ['Earnings'];
 	let columns = $derived(
 		statements.map((s) => ({
 			label: s.payment_run_code,
 			sublabel: fmtDate(s.payment_date),
 			href: `/statements/${s.id}`,
-			segments: data.split
-				.filter((r) => r.statement_id === s.id)
-				.map((r) => ({ key: r.label, value: Number(r.net) }))
-				.sort((a, b) => keys.indexOf(a.key) - keys.indexOf(b.key))
+			segments: [{ key: 'Earnings', value: Number(s.total_net) }]
 		}))
 	);
 </script>
