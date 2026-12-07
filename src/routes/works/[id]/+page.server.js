@@ -21,7 +21,7 @@ export async function load({ params, locals: { supabase } }) {
 				)
 				.eq('work_id', params.id)
 				.order('net_amount', { ascending: false }),
-			loadBreakdowns(supabase, ['society', 'territory', 'category', 'media_source', 'show', 'usage_type'], {
+			loadBreakdowns(supabase, ['society', 'territory', 'category', 'media_source', 'show'], {
 				p_work_id: params.id
 			})
 		]);

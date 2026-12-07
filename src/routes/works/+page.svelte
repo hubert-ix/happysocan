@@ -1,4 +1,5 @@
 <script>
+	import { pageTitle } from '#lib/config.js';
 	import { fmtMoney, fmtNumber, fmtPct } from '#lib/format.js';
 
 	let { data } = $props();
@@ -9,7 +10,7 @@
 	);
 </script>
 
-<svelte:head><title>Works | Happy Stats</title></svelte:head>
+<svelte:head><title>{pageTitle('Works')}</title></svelte:head>
 
 <div class="page-head">
 	<div>

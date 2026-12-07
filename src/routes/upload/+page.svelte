@@ -1,4 +1,5 @@
 <script>
+	import { pageTitle } from '#lib/config.js';
 	import { enhance } from '$app/forms';
 
 	let { form } = $props();
@@ -7,7 +8,7 @@
 	let dragging = $state(false);
 </script>
 
-<svelte:head><title>Upload | Happy Stats</title></svelte:head>
+<svelte:head><title>{pageTitle('Upload')}</title></svelte:head>
 
 <div class="page-head">
 	<div>

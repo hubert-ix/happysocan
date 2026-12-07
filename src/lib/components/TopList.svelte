@@ -1,0 +1,116 @@
+<script>
+	import { fmtMoney, nice } from '#lib/format.js';
+
+	/** A dashboard card: the top `limit` rows of one breakdown. The whole card links to `href`. */
+	let { title, href, rows = [], limit = 10 } = $props();
+
+	let top = $derived(rows.slice(0, limit));
+	let max = $derived(Math.max(...top.map((r) => r.net), 0.0001));
+</script>
+
+<a class="card top" {href}>
+	<div class="head">
+		<h2>{title}</h2>
+		<span class="muted count">{rows.length} total <span class="arrow">→</span></span>
+	</div>
+
+	{#if top.length === 0}
+		<p class="muted">No data.</p>
+	{:else}
+		<ul>
+			{#each top as r, i (r.label + i)}
+				<li>
+					<div class="row">
+						<span class="label" title={r.label}>{nice(r.label)}</span>
+						<span class="value num">{fmtMoney(r.net)}</span>
+					</div>
+					<div class="track">
+						<div
+							class="fill"
+							style:width="{Math.max((r.net / max) * 100, 1)}%"
+							style:opacity={1 - (i / Math.max(top.length - 1, 1)) * 0.55}
+						></div>
+					</div>
+				</li>
+			{/each}
+		</ul>
+	{/if}
+</a>
+
+<style>
+	.top {
+		display: block;
+		color: inherit;
+		transition:
+			box-shadow 0.15s ease,
+			transform 0.15s ease;
+	}
+	.top:hover {
+		text-decoration: none;
+		transform: translateY(-2px);
+		box-shadow:
+			0 2px 4px rgba(38, 48, 43, 0.05),
+			0 10px 28px rgba(38, 48, 43, 0.09);
+	}
+	.top:focus-visible {
+		outline: 2px solid var(--accent);
+		outline-offset: 2px;
+	}
+	.head {
+		display: flex;
+		justify-content: space-between;
+		align-items: baseline;
+		gap: 1rem;
+		margin-bottom: 1.25rem;
+	}
+	h2 {
+		margin: 0;
+		font-size: 1.05rem;
+	}
+	.count {
+		font-size: 0.85rem;
+		white-space: nowrap;
+	}
+	.arrow {
+		display: inline-block;
+		transition: transform 0.15s ease;
+	}
+	.top:hover .arrow {
+		transform: translateX(3px);
+		color: var(--accent-strong);
+	}
+	ul {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: grid;
+		gap: 0.85rem;
+	}
+	.row {
+		display: flex;
+		justify-content: space-between;
+		gap: 1rem;
+		font-size: 0.925rem;
+	}
+	.label {
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+	.value {
+		color: var(--muted);
+		white-space: nowrap;
+	}
+	.track {
+		height: 6px;
+		margin-top: 0.35rem;
+		background: var(--track);
+		border-radius: 999px;
+		overflow: hidden;
+	}
+	.fill {
+		height: 100%;
+		background: var(--accent-strong);
+		border-radius: 999px;
+	}
+</style>

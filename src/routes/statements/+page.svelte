@@ -1,10 +1,11 @@
 <script>
+	import { pageTitle } from '#lib/config.js';
 	import { fmtMoney, fmtDate, fmtPeriod } from '#lib/format.js';
 
 	let { data } = $props();
 </script>
 
-<svelte:head><title>Statements | Happy Stats</title></svelte:head>
+<svelte:head><title>{pageTitle('Statements')}</title></svelte:head>
 
 <div class="page-head">
 	<div>

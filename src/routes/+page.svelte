@@ -1,7 +1,9 @@
 <script>
+	import { pageTitle, DASHBOARD_TOP } from '#lib/config.js';
 	import StatCards from '#lib/components/StatCards.svelte';
 	import ColumnChart from '#lib/components/ColumnChart.svelte';
-	import Breakdown from '#lib/components/Breakdown.svelte';
+	import TopList from '#lib/components/TopList.svelte';
+	import { DIMENSIONS } from '#lib/dimensions.js';
 	import { fmtMoney, fmtDate, fmtPct } from '#lib/format.js';
 
 	let { data } = $props();
@@ -33,7 +35,7 @@
 	);
 </script>
 
-<svelte:head><title>Happy Stats</title></svelte:head>
+<svelte:head><title>{pageTitle()}</title></svelte:head>
 
 <div class="page-head">
 	<div>
@@ -69,11 +71,30 @@
 			<ColumnChart {columns} {keys} />
 		</section>
 
-		<Breakdown breakdowns={data.breakdowns} title="All-time breakdown" />
+		<div class="tops">
+			{#each DIMENSIONS as d (d.key)}
+				<TopList title={d.label} href={d.href} rows={data.breakdowns[d.key] ?? []} limit={DASHBOARD_TOP} />
+			{/each}
+		</div>
 	</div>
 {/if}
 
 <style>
+	.tops {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 1.25rem;
+	}
+	@media (max-width: 1100px) {
+		.tops {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+	@media (max-width: 720px) {
+		.tops {
+			grid-template-columns: 1fr;
+		}
+	}
 	.empty {
 		text-align: center;
 		padding: 3rem;

@@ -1,14 +1,15 @@
 <script>
+	import { APP_NAME, pageTitle } from '#lib/config.js';
 	import { enhance } from '$app/forms';
 
 	let { form } = $props();
 	let busy = $state(false);
 </script>
 
-<svelte:head><title>Sign in | Happy Stats</title></svelte:head>
+<svelte:head><title>{pageTitle('Sign in')}</title></svelte:head>
 
 <div class="login">
-	<h1>Happy Stats</h1>
+	<h1>{APP_NAME}</h1>
 	<form
 		method="POST"
 		class="card"

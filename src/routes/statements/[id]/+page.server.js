@@ -27,7 +27,7 @@ export async function load({ params, locals: { supabase } }) {
 			.maybeSingle(),
 		loadBreakdowns(
 			supabase,
-			['work', 'society', 'territory', 'category', 'media_source', 'show', 'usage_type', 'distribution_type'],
+			['work', 'society', 'territory', 'category', 'media_source', 'show', 'distribution_type'],
 			{ p_statement_id: params.id }
 		)
 	]);

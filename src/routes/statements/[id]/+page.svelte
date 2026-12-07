@@ -1,4 +1,5 @@
 <script>
+	import { pageTitle } from '#lib/config.js';
 	import StatCards from '#lib/components/StatCards.svelte';
 	import Breakdown from '#lib/components/Breakdown.svelte';
 	import LinesTable from '#lib/components/LinesTable.svelte';
@@ -18,7 +19,7 @@
 	let topWork = $derived(data.breakdowns.work[0]);
 </script>
 
-<svelte:head><title>{s.payment_run_code} | Happy Stats</title></svelte:head>
+<svelte:head><title>{pageTitle(s.payment_run_code)}</title></svelte:head>
 
 <div class="page-head">
 	<div>

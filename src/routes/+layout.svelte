@@ -1,9 +1,13 @@
 <script>
+	import { APP_NAME } from '#lib/config.js';
 	import '../app.css';
 	import favicon from '#lib/assets/favicon.svg';
 	import { page } from '$app/state';
 
 	let { data, children } = $props();
+
+	const [brandFirst, ...rest] = APP_NAME.split(' ');
+	const brandRest = rest.join(' ');
 
 	const links = [
 		{ href: '/', label: 'Dashboard' },
@@ -23,7 +27,7 @@
 		<div class="inner">
 			<a class="brand" href="/">
 				<img src={favicon} alt="" width="30" height="30" />
-				<span><strong>Happy</strong><span class="stats">Stats</span></span>
+				<span><strong>{brandFirst}</strong>{#if brandRest}<span class="stats">{brandRest}</span>{/if}</span>
 			</a>
 			<nav>
 				{#each links as l (l.href)}
@@ -46,7 +50,7 @@
 
 <style>
 	header {
-		max-width: 1200px;
+		max-width: var(--page-width);
 		margin: 1rem auto 0;
 		padding: 0 1.5rem;
 	}
@@ -61,9 +65,9 @@
 		padding: 0 1rem 0 1.25rem;
 	}
 	main {
-		max-width: 1200px;
+		max-width: var(--page-width);
 		margin: 0 auto;
-		padding: 2.5rem 1.5rem 4rem;
+		padding: 1.5rem 1.5rem 4rem;
 	}
 	.brand {
 		display: flex;

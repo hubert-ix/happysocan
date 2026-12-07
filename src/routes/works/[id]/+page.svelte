@@ -1,4 +1,5 @@
 <script>
+	import { pageTitle } from '#lib/config.js';
 	import StatCards from '#lib/components/StatCards.svelte';
 	import ColumnChart from '#lib/components/ColumnChart.svelte';
 	import Breakdown from '#lib/components/Breakdown.svelte';
@@ -25,7 +26,7 @@
 	let earningIn = $derived(new Set(data.perStatement.map((r) => r.statement_id)).size);
 </script>
 
-<svelte:head><title>{w.title} | Happy Stats</title></svelte:head>
+<svelte:head><title>{pageTitle(w.title)}</title></svelte:head>
 
 <div class="page-head">
 	<div>

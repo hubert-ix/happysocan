@@ -12,7 +12,7 @@ export async function load({ locals: { supabase } }) {
 	if (e1 || e2) error(500, (e1 ?? e2).message);
 
 	const breakdowns = statements.length
-		? await loadBreakdowns(supabase, ['work', 'society', 'territory', 'category', 'media_source', 'show', 'usage_type'])
+		? await loadBreakdowns(supabase, ['work', 'society', 'territory', 'category', 'media_source', 'show'])
 		: {};
 
 	return { statements, split: split ?? [], breakdowns };
