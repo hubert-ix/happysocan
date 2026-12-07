@@ -5,10 +5,10 @@
 	let busy = $state(false);
 </script>
 
-<svelte:head><title>Sign in · SOCAN Stats</title></svelte:head>
+<svelte:head><title>Sign in | Happy Stats</title></svelte:head>
 
 <div class="login">
-	<h1>SOCAN Stats</h1>
+	<h1>Happy Stats</h1>
 	<form
 		method="POST"
 		class="card"

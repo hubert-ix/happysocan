@@ -8,7 +8,7 @@
 	--hover: #f8f8f4;
 	--pill: #f0efea;
 	--accent: oklch(72% .12 278);
-	--accent-strong: #07280d;
+	--accent-strong: oklch(42% .1 260);
 	--accent-soft: oklch(95% .03 278);
 	--positive: #3f9a72;
 	--danger: #c4554c;
@@ -89,6 +89,7 @@ a:hover {
 }
 .positive {
 	color: var(--positive);
+	font-weight: bold;
 }
 .negative {
 	color: var(--danger);
