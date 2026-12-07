@@ -40,7 +40,11 @@
 	</div>
 </div>
 
-<div class="stack-l">
+<div
+	class="stack-l"
+	style:--accent="oklch(var(--bar-l) var(--bar-c) {data.dim.hue})"
+	style:--track="oklch(var(--track-l) var(--track-c) {data.dim.hue})"
+>
 	<StatCards
 		items={[
 			{ label: 'Lifetime earnings', value: fmtMoney(total) },

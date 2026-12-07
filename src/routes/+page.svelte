@@ -73,7 +73,7 @@
 
 		<div class="tops">
 			{#each DIMENSIONS as d (d.key)}
-				<TopList title={d.label} href={d.href} rows={data.breakdowns[d.key] ?? []} limit={DASHBOARD_TOP} />
+				<TopList title={d.label} href={d.href} hue={d.hue} rows={data.breakdowns[d.key] ?? []} limit={DASHBOARD_TOP} />
 			{/each}
 		</div>
 	</div>

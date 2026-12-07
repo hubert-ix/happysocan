@@ -1,11 +1,12 @@
 /** Breakdown dimensions understood by the royalty_breakdown() SQL function. */
+/** `hue` is an OKLCH hue angle (0–360) giving each breakdown its own colour palette. */
 export const DIMENSIONS = [
-	{ key: 'work', label: 'Works', href: '/works' },
-	{ key: 'society', label: 'Societies', href: '/breakdown/society' },
-	{ key: 'territory', label: 'Territories', href: '/breakdown/territory' },
-	{ key: 'category', label: 'Categories', href: '/breakdown/category' },
-	{ key: 'media_source', label: 'Sources', href: '/breakdown/media_source' },
-	{ key: 'show', label: 'Shows', href: '/breakdown/show' }
+	{ key: 'work', label: 'Works', href: '/works', hue: 278 },
+	{ key: 'society', label: 'Societies', href: '/breakdown/society', hue: 160 },
+	{ key: 'territory', label: 'Territories', href: '/breakdown/territory', hue: 235 },
+	{ key: 'category', label: 'Categories', href: '/breakdown/category', hue: 45 },
+	{ key: 'media_source', label: 'Sources', href: '/breakdown/media_source', hue: 340 },
+	{ key: 'show', label: 'Shows', href: '/breakdown/show', hue: 95 }
 ];
 
 export const DIMENSION_KEYS = DIMENSIONS.map((d) => d.key);

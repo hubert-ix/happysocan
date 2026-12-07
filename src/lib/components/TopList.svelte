@@ -1,14 +1,17 @@
 <script>
 	import { fmtMoney, nice } from '#lib/format.js';
 
-	/** A dashboard card: the top `limit` rows of one breakdown. The whole card links to `href`. */
-	let { title, href, rows = [], limit = 10 } = $props();
+	/**
+	 * A dashboard card: the top `limit` rows of one breakdown. The whole card links to `href`.
+	 * `hue` (OKLCH angle) sets the card's colour palette.
+	 */
+	let { title, href, rows = [], limit = 10, hue = 278 } = $props();
 
 	let top = $derived(rows.slice(0, limit));
 	let max = $derived(Math.max(...top.map((r) => r.net), 0.0001));
 </script>
 
-<a class="card top" {href}>
+<a class="card top" {href} style:--hue={hue}>
 	<div class="head">
 		<h2>{title}</h2>
 		<span class="muted count">{rows.length} total <span class="arrow">→</span></span>
@@ -28,7 +31,7 @@
 						<div
 							class="fill"
 							style:width="{Math.max((r.net / max) * 100, 1)}%"
-							style:opacity={1 - (i / Math.max(top.length - 1, 1)) * 0.55}
+							style:opacity={1 - (i / Math.max(top.length - 1, 1)) * 0.35}
 						></div>
 					</div>
 				</li>
@@ -63,9 +66,22 @@
 		gap: 1rem;
 		margin-bottom: 1.25rem;
 	}
+	.top {
+		--bar: oklch(var(--bar-l) var(--bar-c) var(--hue));
+		--bar-track: oklch(var(--track-l) var(--track-c) var(--hue));
+	}
 	h2 {
 		margin: 0;
 		font-size: 1.05rem;
+		display: flex;
+		align-items: center;
+		gap: 0.55rem;
+	}
+	.dot {
+		width: 0.6rem;
+		height: 0.6rem;
+		border-radius: 50%;
+		background: var(--bar);
 	}
 	.count {
 		font-size: 0.85rem;
@@ -77,7 +93,7 @@
 	}
 	.top:hover .arrow {
 		transform: translateX(3px);
-		color: var(--accent-strong);
+		color: var(--bar);
 	}
 	ul {
 		list-style: none;
@@ -104,13 +120,13 @@
 	.track {
 		height: 6px;
 		margin-top: 0.35rem;
-		background: var(--track);
+		background: var(--bar-track);
 		border-radius: 999px;
 		overflow: hidden;
 	}
 	.fill {
 		height: 100%;
-		background: var(--accent-strong);
+		background: var(--bar);
 		border-radius: 999px;
 	}
 </style>

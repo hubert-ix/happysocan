@@ -77,6 +77,7 @@
 		color: var(--text);
 		letter-spacing: -0.02em;
 		white-space: nowrap;
+		font-weight: 800;
 	}
 	.brand:hover {
 		text-decoration: none;
@@ -93,7 +94,6 @@
 		font-weight: 800;
 	}
 	.brand .stats {
-		font-weight: 400;
 		color: var(--accent);
 		margin-left: 0.2rem;
 	}

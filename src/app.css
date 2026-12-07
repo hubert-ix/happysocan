@@ -22,6 +22,12 @@
 	--c5: #e8908a;
 	--c6: #a9b4bf;
 	--radius: 18px;
+
+	/* Per-breakdown palettes: lightness/chroma of bars and tracks (hue comes from dimensions.js) */
+	--bar-l: 80%;
+	--bar-c: 0.085;
+	--track-l: 96.5%;
+	--track-c: 0.018;
 	--shadow: 0 1px 2px rgba(38, 48, 43, 0.04), 0 4px 16px rgba(38, 48, 43, 0.05);
 	font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 	color: var(--text);
@@ -47,6 +53,10 @@
 		--c1: #6f9c88;
 		--c2: #e7a06f;
 		--shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 4px 16px rgba(0, 0, 0, 0.25);
+		--bar-l: 80%;
+		--bar-c: 0.07;
+		--track-l: 30%;
+		--track-c: 0.02;
 	}
 }
 
